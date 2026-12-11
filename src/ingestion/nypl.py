@@ -30,8 +30,8 @@ def parse_feature(feature: dict) -> ImageRecord:
             longitude, latitude = geometry["coordinates"]
             break
     
-    image_id=f"nypl_{source_id}",
-    source_id=str(metadata["imageId"]),
+    source_id=str(metadata["imageId"])
+    image_id=f"nypl_{source_id}"
     heading = metadata.get("bearing")
     distance_m = metadata.get("distance")
     capture_year = properties.get("validSince")
