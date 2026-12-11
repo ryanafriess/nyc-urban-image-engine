@@ -17,6 +17,9 @@ def main():
     print("Total records:", len(df))
     print(df.head())
     
+    print("\nPhotographs by year:")
+    print(df["capture_year"].value_counts().sort_index())
+    
     print("\nMissing values:")
     print(df.isna().sum())
     
