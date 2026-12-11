@@ -43,7 +43,7 @@ def parse_feature(feature: dict) -> ImageRecord:
         source_id=source_id,
         source="NYPL",
         source_url=source_url,
-        image_url=None,
+        image_url=get_image_url(source_id),
         is_historical=True,
         latitude=latitude,
         longitude=longitude,
@@ -64,3 +64,7 @@ def collect_records(path: str) -> list[ImageRecord]:
     """Collect all image records and process them into a list of ImageRecord instances."""
     features = load_metadata(path)
     return [parse_feature(feature) for feature in features]
+
+def get_image_url(source_id: str) -> str:
+    """Construct the image URL based on the source ID."""
+    return f"https://images.nypl.org/index.php?id={source_id}&t=w"
