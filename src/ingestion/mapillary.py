@@ -9,10 +9,7 @@ from dotenv import load_dotenv
 from src.schema import ImageRecord
 
 
-def fetch_metadata(
-    bbox: tuple[float, float, float, float],
-    limit: int = 10
-) -> list[dict[str, Any]]:
+def fetch_metadata(bbox: tuple[float, float, float, float], limit: int = 10) -> list[dict[str, Any]]:
     """Fetch image metadata from the Mapillary API."""
     load_dotenv()
     token = os.environ["MAPILLARY_ACCESS_TOKEN"]
@@ -98,10 +95,7 @@ def parse_feature(feature: dict[str, Any]) -> ImageRecord:
         credit=credit
     )
 
-def collect_records(
-    bbox: tuple[float, float, float, float],
-    limit: int = 10
-) -> list[ImageRecord]:
+def collect_records(bbox: tuple[float, float, float, float], limit: int = 10) -> list[ImageRecord]:
     """Fetch and standardize Mapillary image records."""
 
     features = fetch_metadata(bbox, limit)

@@ -20,3 +20,9 @@ class ImageRecord:
     license: str | None = None
     credit: str | None = None
     creator: str | None = None
+    
+@dataclass
+class MatchCandidate:
+    record: ImageRecord
+    distance_m: float # Distance in meters between the candidate and the query cameras
+    heading_difference: float | None
