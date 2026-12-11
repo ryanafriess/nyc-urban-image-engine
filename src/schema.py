@@ -26,3 +26,4 @@ class MatchCandidate:
     record: ImageRecord
     distance_m: float # Distance in meters between the candidate and the query cameras
     heading_difference: float | None
+    score: float | None = None  # Overall score for ranking candidates
