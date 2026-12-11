@@ -19,3 +19,4 @@ class ImageRecord:
     description: str | None = None
     license: str | None = None
     credit: str | None = None
+    creator: str | None = None
