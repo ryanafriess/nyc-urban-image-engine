@@ -1,5 +1,6 @@
 from dataclasses import asdict
 import pandas as pd
+import matplotlib.pyplot as plt
 
 from src.ingestion.nypl import collect_records
 
@@ -47,6 +48,19 @@ def main():
         & (df["distance_m"] < 0)
     ]
     print("\nInvalid distances:", len(invalid_distances))
+    
+    print("\n ---- Validation checks complete ----  ")
+    
+    plt.scatter(df["longitude"], df["latitude"], alpha=0.6)
+    plt.xlabel("Longitude")
+    plt.ylabel("Latitude")
+    plt.title("Distribution of Image Locations")
+    plt.show()
+    
+    df.to_csv(
+        "data/metadata/nypl_fifth_avenue.csv",
+        index=False
+    )
 
 
 if __name__ == "__main__":
