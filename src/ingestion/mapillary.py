@@ -105,3 +105,27 @@ def collect_records(bbox: tuple[float, float, float, float], limit: int = 10) ->
         for feature in features
         if feature.get("is_pano") is False
     ]
+    
+def get_image_url(source_id: str) -> str:
+    """Retrieve a fresh image URL using a Mapillary image ID."""
+
+    load_dotenv()
+    token = os.environ["MAPILLARY_ACCESS_TOKEN"]
+
+    response = requests.get(
+        f"https://graph.mapillary.com/{source_id}",
+        headers={
+            "Authorization": f"OAuth {token}"
+        },
+        params={
+            "fields": "thumb_1024_url"
+        },
+        timeout=30
+    )
+
+    response.raise_for_status()
+    image_url = response.json().get("thumb_1024_url")
+    if not image_url:
+        raise ValueError(f"No image URL found for {source_id}")
+
+    return image_url
