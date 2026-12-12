@@ -10,7 +10,7 @@ def main():
         "data/metadata/fifth_avenue.json"
     )
 
-    query = records[2]
+    query = records[35]
 
     matches = search_modern_images(query, radius_m=50, limit=100, top_k=5)
 

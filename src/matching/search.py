@@ -8,7 +8,7 @@ from src.matching.ranking import rank_candidates
 def search_modern_images(
     query: ImageRecord,
     radius_m: float = 50,
-    limit: int = 100,
+    limit: int = 500,
     top_k: int = 5,
     distance_weight: float = 0.6,
     heading_weight: float = 0.4
